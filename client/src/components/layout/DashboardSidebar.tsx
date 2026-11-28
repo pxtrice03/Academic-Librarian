@@ -66,9 +66,9 @@ const DashboardSidebar = ({
                                     className={({ isActive }) =>
                                         cn(
                                             "flex items-center gap-3 rounded-link px-3 py-2 text-sm font-medium transition-colors",
-                                           isActive
-                                            ? "bg-accent text-priamry"
-                                            : "text-muted-foreground duration-500 hover:bg-muted/10 hover:text-primary"
+                                            isActive
+                                                ? "bg-accent text-priamry"
+                                                : "text-muted-foreground duration-500 hover:bg-muted/10 hover:text-primary"
                                         )
                                     }
                                 >

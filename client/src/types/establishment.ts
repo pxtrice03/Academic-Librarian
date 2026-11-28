@@ -1,5 +1,5 @@
 // etablissement dans lannuaire public
-export type Establishement = {
+export type Establishment = {
     slug: string; // URL ID
     name: string;
     type: string;
@@ -8,7 +8,7 @@ export type Establishement = {
 };
 
 // establishment viewed by ADMIN
-export type AdminEstablishment = Establishement & {
+export type AdminEstablishment = Establishment & {
     status: "valide" | "en_attente" | "suspendus"; // account state
     createdAt: string;
 };

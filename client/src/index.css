@@ -11,8 +11,9 @@
   --line: #d4d3d1;
   --primary: #060607;
   --primary-foreground: #131316;
-  --accent: #e08dff;
-  /*--accent: #ffc700;*/
+  /* --accent: #e08dff; */
+  --accent: #ffc700;
+  --accent-light: ffc70030;
   --accent-foreground: #1b2a41;
   --muted: #717171;
   --border: #e2dccd;
@@ -55,6 +56,34 @@
   }
 }*/
 
+@layer base {
+  *, *::before, *::after {
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--background);
+    color: var(--text-pen);
+    font-family: var(--sans);
+    font-size: 1rem;
+  }
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--accent-light);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--accent);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: rgba();
+  }
+}
+
 @theme inline {
   --color-bg: var(--background);
   --color-sec: var(--background-secondary);
@@ -86,12 +115,6 @@
   box-sizing: border-box;
 }
 
-body {
-  background: var(--background);
-  color: var(--text-pen);
-  font-family: var(--sans);
-  font-size: 1rem;
-}
 h1, h2, h3 {
   font-family: var(--heading);
   color: var(--text-h);

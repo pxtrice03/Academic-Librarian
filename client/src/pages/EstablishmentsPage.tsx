@@ -11,7 +11,7 @@ import Footer from '@components/layout/Footer';
 import { cn } from '@libs/utils';
 import { input } from '@libs/style';
 import { buttonVariants } from "@components/ui/Button";
-import type { Establishment } from "@types/establishment";
+import { type Establishment } from "@types/establishment";
 
 // fictional data : only there to validate the UI
 const establishments: Establishment[] = [
