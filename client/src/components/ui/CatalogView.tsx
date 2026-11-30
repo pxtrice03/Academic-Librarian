@@ -1,4 +1,4 @@
-import type { ReactNode } from "React";
+import type { ReactNode } from "react";
 import PageHeader from "@components/layout/PageHeader";
 import SearchBar from "@components/ui/SearchBar";
 import useBooksStore from "@stores/useBooksStore";
@@ -7,6 +7,7 @@ import { cn } from "@libs/utils";
 import { input } from "@libs/style";
 import type { Book } from "@types/book";
 import EmptyState from "@components/layout/EmptyState";
+import BookCard from "@components/BookCard";
 
 type CatalogViewProps = {
     title: string;
@@ -35,7 +36,7 @@ const CatalogView = ({
 
     return (
         <div>
-            <PageHeader title={title} description={desctiption} actions={actions} />
+            <PageHeader title={title} description={description} actions={actions} />
 
             <div className="mt-6 flex flex-wrap gap-4">
                 <SearchBar placeholder="Rechercher un titre ou un auteur" value={search} onChange={setSearch} />

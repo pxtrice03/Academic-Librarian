@@ -20,10 +20,11 @@ const ActionButton = ({
             type="button"
             title={label}
             onClick={onCkick}
-            className={cn(buttonVariants(),
+            variant="secondary"
+            className={
                 danger ?
-                "text-danger hover:bg-danger/10 hover:text-danger"
-                : "text-accent hover:underline" )}
+                "text-danger hover:text-danger/70"
+                : "text-accent hover:underline"}
         >
             <Icon className="size-4" />
             <span className="hidden lg:inline">{label}</span>

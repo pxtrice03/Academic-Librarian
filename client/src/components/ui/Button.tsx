@@ -3,7 +3,7 @@ import { cva, type VariantProps } from "class-variance-authority";
 import type { ButtonHTMLAttributes } from "react";
 
 const buttonVariants = cva(
-    "inline-flex items-center text-center gap-3 px-3 py-2 text-sm font-medium rounded-btn transition-colors duration-500 cursor-pointer",
+    "inline-flex items-center text-center gap-2 px-5 py-2 text-sm font-medium rounded-btn transition-colors duration-500 cursor-pointer",
     {
         variants: {
             variant: {
