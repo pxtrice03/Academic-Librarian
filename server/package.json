@@ -23,10 +23,8 @@
   "type": "module",
   "main": "server.ts",
   "scripts": {
-    "dev": "nodemon --exec tsx src/server.ts",
-    "start": "node dist/server.js",
-    "build": "tsc",
-    "seed:admin": "tsx src/admin/seedAdmin.ts"
+    "dev": "nodemon src/server.js",
+    "start": "node src/server.js",
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
