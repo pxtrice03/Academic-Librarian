@@ -49,7 +49,7 @@ const DashboardSidebar = ({
                     </NavLink>
                 )}
 
-                <p className="rounded-btn bg-muted/10 px-3 py-2 mt-3 text-sm font-bold capitalize">{title}</p>
+                <p className="rounded-btn bg-muted/10 px-3 py-2 mt-3 text-sm border border-2 border-line font-bold capitalize">{title}</p>
 
                 {/* current context : establishment */}
                 <nav className="flex flex-col gap-6 mt-6">
