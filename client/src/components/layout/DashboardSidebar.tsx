@@ -30,61 +30,63 @@ const DashboardSidebar = ({
     onLogout
 }: DashboardSidebarProps) => {
     return (
-        <aside className="flex h-full flex-col oveflow-y-auto pl-4 py-4">
-            <NavLink
-                to="/"
-                className="hidden flex items-center gap-2 font-bold text-primary mb-2 md:flex"
-            >
-                <Library className="size-6" /> {APP_NAME}
-            </NavLink>
-
-            {backLink && (
+        <aside className="flex h-full pl-4 py-4 w-60 flex-col justify-between oveflow-y-auto">
+            <div>
                 <NavLink
-                    to={backLink.to}
-                    onClick={onNavigate}
-                    className="flex items-center gap-2 text-sm text-muted my-2 transition-colors duration-500 hover:text-primary"
+                    to="/"
+                    className="hidden flex items-center gap-2 font-bold text-primary mb-2 md:flex"
                 >
-                    <ArrowLeft className="size-4" /> {backLink.label}
+                    <Library className="size-6" /> {APP_NAME}
                 </NavLink>
-            )}
 
-            <p className="rounded-btn bg-muted/10 px-3 py-2 mt-3 text-sm font-bold capitalize">{title}</p>
+                {backLink && (
+                    <NavLink
+                        to={backLink.to}
+                        onClick={onNavigate}
+                        className="flex items-center gap-2 text-sm text-muted my-2 transition-colors duration-500 hover:text-primary"
+                    >
+                        <ArrowLeft className="size-4" /> {backLink.label}
+                    </NavLink>
+                )}
 
-            {/* current context : establishment */}
-            <nav className="flex flex-col gap-6 mt-6">
-                {groups.map(({ title: groupTitle, items }) => (
-                    <div key={groupTitle}>
-                        {/* section title */}
-                        <p className="px-3 text-xs font-bold uppercase tracking-wide text-primary">{groupTitle}</p>
-                        <div className="mt-2 flex flex-col gap-1">
-                            {items.map(({ path, label, icon: Icon }) => (
-                                <NavLink
-                                    key={label}
-                                    to={path ? `${basePath}/${path}` : basePath} // "" = index
-                                    end // only active on exact URl
-                                    onClick={onNavigate}
-                                    className={({ isActive }) =>
+                <p className="rounded-btn bg-muted/10 px-3 py-2 mt-3 text-sm font-bold capitalize">{title}</p>
+
+                {/* current context : establishment */}
+                <nav className="flex flex-col gap-6 mt-6">
+                    {groups.map(({ title: groupTitle, items }) => (
+                        <div key={groupTitle}>
+                            {/* section title */}
+                            <p className="px-3 text-xs font-bold uppercase tracking-wide text-primary">{groupTitle}</p>
+                            <div className="mt-2 flex flex-col gap-1">
+                                {items.map(({ path, label, icon: Icon }) => (
+                                    <NavLink
+                                        key={label}
+                                        to={path ? `${basePath}/${path}` : basePath} // "" = index
+                                        end // only active on exact URl
+                                        onClick={onNavigate}
+                                        className={({ isActive }) =>
                                         cn(
                                             "flex items-center gap-3 rounded-link px-3 py-2 text-sm font-medium transition-colors",
                                             isActive
                                                 ? "bg-accent text-primary"
                                                 : "text-muted-foreground duration-500 hover:bg-muted/10 hover:text-primary"
-                                        )
-                                    }
-                                >
-                                    <Icon className="size-4" /> {label}
-                                </NavLink>
-                            ))}
+                                            )
+                                        }
+                                    >
+                                        <Icon className="size-4" /> {label}
+                                    </NavLink>
+                                ))}
+                            </div>
                         </div>
-                    </div>
-                ))}
-            </nav>
+                    ))}
+                </nav>
+            </div>
 
             {/* disconnect */}
             <NavLink
                 to="/"
                 onClick={onLogout}
-                className={buttonVariants({ variant: "danger" })}
+                className={cn(buttonVariants({ variant: "danger" }), "gap-3 px-3")}
             >
                 <LogOut className="size-4" /> Deconnexion
             </NavLink>

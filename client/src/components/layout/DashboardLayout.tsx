@@ -39,7 +39,7 @@ const DashboardLayout = ({
             </div>
 
             {/* sidebar : expands and retracts on mobile, fixed full height on desktop */}
-            <div className={cn("md:sticky md:top-0 md:block md:h-screen md:h-72 md:shrink-0", open ? "block" : "hidden")}>
+            <div className={cn("md:sticky md:top-0 md:block md:h-screen md:h-full md:shrink-0", open ? "block" : "hidden")}>
                 <DashboardSidebar
                     groups={groups}
                     basePath={basePath}
