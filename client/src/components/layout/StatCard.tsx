@@ -8,7 +8,7 @@ type StatCardProps = {
 
 const StatCard = ({ label, value, icon: Icon }: StatCardProps) => {
     return (
-        <div className="flex items-center gap-4 rounded-card border border-line bg-card p-4">
+        <div className="flex items-center gap-4 rounded-card border border-line bg-card p-3">
             <span className="hidden md:flex items-center justify-center rounded-btn size-12 bg-accent/20">
                 <Icon className="size-6 text-accent" />
             </span>

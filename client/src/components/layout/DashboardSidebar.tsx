@@ -30,7 +30,7 @@ const DashboardSidebar = ({
     onLogout
 }: DashboardSidebarProps) => {
     return (
-        <aside className="flex h-full flex-col oveflow-y-auto border-r border-line bg-bg p-4">
+        <aside className="flex h-full flex-col oveflow-y-auto pl-4 py-4">
             <NavLink
                 to="/"
                 className="hidden flex items-center gap-2 font-bold text-primary mb-2 md:flex"
@@ -55,8 +55,8 @@ const DashboardSidebar = ({
                 {groups.map(({ title: groupTitle, items }) => (
                     <div key={groupTitle}>
                         {/* section title */}
-                        <p className="px-3 text-xs font-semibold uppercase tracking-wide text-muted">{groupTitle}</p>
-                        <div className="mt-2 flex felx-col gap-1">
+                        <p className="px-3 text-xs font-bold uppercase tracking-wide text-primary">{groupTitle}</p>
+                        <div className="mt-2 flex flex-col gap-1">
                             {items.map(({ path, label, icon: Icon }) => (
                                 <NavLink
                                     key={label}
@@ -67,12 +67,12 @@ const DashboardSidebar = ({
                                         cn(
                                             "flex items-center gap-3 rounded-link px-3 py-2 text-sm font-medium transition-colors",
                                             isActive
-                                                ? "bg-accent text-priamry"
+                                                ? "bg-accent text-primary"
                                                 : "text-muted-foreground duration-500 hover:bg-muted/10 hover:text-primary"
                                         )
                                     }
                                 >
-                                    <Icon className="size-4" />
+                                    <Icon className="size-4" /> {label}
                                 </NavLink>
                             ))}
                         </div>
