@@ -14,7 +14,7 @@ const envSchema = z.object({
 }).transform((env) => ({
     nodeEnv: env.NODE_ENV,
     port: env.PORT,
-    mongoUri: env.MONGODB_URI
+    mongoUri: env.MONGODB_URI,
     clientUrl: env.CLIENT_URL,
     apiPrefix: env.API_PREFIX
 }));
