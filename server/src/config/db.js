@@ -4,7 +4,7 @@ import env from "./env.js";
 /**
  * Connects Mongoose to MongoDB using MONGO_URI
  */
-const connectDB = () => {
+const connectDB = async () => {
     mongoose.set("strictQuery", true); // ignores unknown fields in query filters
     const conn = await mongoose.connect(env.mongoUri, {
         serverSelectionTimeoutMS: 5000
