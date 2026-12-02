@@ -7,7 +7,6 @@ import {
     Search
 } from 'lucide-react';
 import NavBar from '@components/layout/NavBar';
-import Footer from '@components/layout/Footer';
 import { cn } from '@libs/utils';
 import { input } from '@libs/style';
 import { buttonVariants } from "@components/ui/Button";
@@ -62,15 +61,13 @@ const EstablishmentsPage = () => {
                                 <BookOpen className="size-4" /> {books} livres
                             </p>
 
-                            <NavLink to={`/e/${slug}`} className={buttonVariants({ variant: "secondary" })}>
+                            <NavLink to={`/e/${slug}`} className={cn(buttonVariants({ variant: "secondary" }), "justify-start")}>
                                 Acceder <ArrowRight className="size-4" />
                             </NavLink>
                         </article>
                     ))}
                 </div>
             </main>
-
-            <Footer />
         </div>
     );
 }

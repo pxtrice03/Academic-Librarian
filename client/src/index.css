@@ -11,8 +11,8 @@
   --line: #d4d3d1;
   --primary: #060607;
   --primary-foreground: #131316;
-  /* --accent: #e08dff; */
-  --accent: #ffc700;
+  --accent: #e08dff;
+  /*--accent: #ffc700; */
   --accent-light: ffc70030;
   --accent-foreground: #1b2a41;
   --muted: #717171;
@@ -33,7 +33,7 @@
   --heading: "Fraunces", serif;
 }
 
-/*@media (prefers-color-scheme: dark) {
+@media (prefers-color-scheme: dark) {
   :root {
     --background: #060607;
     --background-secondary: #131316;
@@ -50,11 +50,7 @@
     --warning: #b45309;
     --shadow: rgba(0, 0, 0, 0.4) 0 10px 15px -3px, rgba(0, 0, 0, 0.25) 0 4px 6px -2px;
   }
-
-  #social .button-icon {
-    filter: invert(1) brightness(2);
-  }
-}*/
+}
 
 @layer base {
   *, *::before, *::after {

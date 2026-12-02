@@ -1,7 +1,9 @@
 import Mascot from "@components/Mascot";
 import { APP_NAME } from "@libs/constants";
 
-type FooterProps = { mascot?: Mascot };
+type FooterProps = {
+    mascot?: Mascot;
+};
 
 const Footer = ({ mascot }: FooterProps) => (
     // relative: reference for the absolutely positioned mascot

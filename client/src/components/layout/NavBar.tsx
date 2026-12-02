@@ -90,7 +90,7 @@ const NavBar = () => {
                 {isOpen && (
                     <div className="lg:hidden flex flex-col gap-6 pt-6 pb-4">
                         {/* Navigation links */}
-                        <div className="flex flex-col gap-5 text-muted">
+                        <div className="flex flex-col items-center gap-5 text-muted">
                             {links.map(({ to, label }) => (
                                 <NavLink
                                     key={to}
@@ -108,7 +108,6 @@ const NavBar = () => {
                             {user ? (
                                 <NavLink
                                     to={user.slug ? `/e/${user.slug}` : "/e"}
-                                    onClick={buttonVariants()}
                                 >
                                     Mon espace
                                 </NavLink>

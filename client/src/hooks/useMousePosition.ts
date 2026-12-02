@@ -5,7 +5,7 @@ import {
     useCallback
 } from "react";
 
-interface MousePosition = {
+interface MousePosition {
     x: number;
     y: number;
 };
@@ -15,16 +15,16 @@ interface MousePosition = {
  */
 const useMousePosition = () => {
     const [position, setPosition] = useState<MousePosition>({ x: 0, y: 0 });
-    const [normalised, setNormalised] = useState<MOusePosition>({ x: 0, y: 0 });
+    const [normalised, setNormalised] = useState<MousePosition>({ x: 0, y: 0 });
     const refId = useRef<number | null>(null);
 
     const handleMouseMove = useCallback((e: MouseEvent) => {
         if(refId.current !== null) cancelAnimationFrame(refId.current);
-        refId.current = requestAnmationFrame(() => {
+        refId.current = requestAnimationFrame(() => {
             setPosition({ x: e.clientX, y: e.clientY });
             setNormalised({
                 x: e.clientX / window.innerWidth - 0.5,
-                y: e.clientY / window.innerHeiht - 0.5
+                y: e.clientY / window.innerHeight - 0.5
             });
         });
     }, []);
