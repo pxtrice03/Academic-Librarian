@@ -1,11 +1,12 @@
 import { NavLink } from 'react-router';
-import { Library, Menu, X } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 import { cn } from '@libs/utils';
 import { APP_NAME } from '@libs/constants';
 import useAuthStore from '@stores/useAuthStore';
 import { useState } from 'react';
 import { buttonVariants } from '@components/ui/Button';
 import MascotLogo from "@components/MascotLogo";
+import { getHomePath } from '@/libs/auth';
 
 const links = [
     { to: '/#functions', label: 'Fonctionnalites' },
@@ -47,7 +48,7 @@ const NavBar = () => {
                     <div className="hidden lg:flex items-center gap-6">
                         {user ? (
                             <NavLink
-                                to={use.slug ? `/e/${user.slug}` : "/e"}
+                                to={user.establishment.slug ? `/e/${user.establishment.slug}` : "/e"}
                                 className={buttonVariants()}
                             >
                                 Mon espace
@@ -107,7 +108,7 @@ const NavBar = () => {
                         <div className="flex flex-col gap-3">
                             {user ? (
                                 <NavLink
-                                    to={user.slug ? `/e/${user.slug}` : "/e"}
+                                    to={getHomePath(user)}
                                 >
                                     Mon espace
                                 </NavLink>

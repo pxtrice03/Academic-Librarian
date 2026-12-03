@@ -25,7 +25,7 @@ const bookSchema = new mongoose.Schema({
         type: Number,
         required: true,
         min: 1
-    }
+    },
     // copies on the shelf : never negative, never above the total
     available: {
         type: Number,

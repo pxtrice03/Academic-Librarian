@@ -1,6 +1,6 @@
 import { createBrowserRouter } from 'react-router';
 import Home from '@pages/Home';
-import RegistrationPage from '@pages/RegistrationPage';
+import RegistrationPage from '@/pages/RegisterPage';
 import LoginPage from '@pages/LoginPage';
 import EstablishmentLayout from "@components/layout/EstablishmentLayout";
 import PagePlaceholder from "@pages/PagePlaceholder";
@@ -27,6 +27,8 @@ import MyLoansPage from "@pages/reader/MyLoansPage";
 import MyReservationsPage from "@pages/reader/MyReservationsPage";
 import ReaderCatalogPage from "@pages/reader/ReaderCatalogPage";
 import { readerRoutes } from "@libs/navigation";
+import ProtectedRoute from '@/components/ProtectedRoute';
+import EstablishmentLayout2 from '@/components/layout/EstablishementLayout2';
 
 const pages: Record<string, ReactElement> = {
     "": <DashboardPage />,
@@ -44,7 +46,7 @@ const adminPages: Record<string, ReactElement> = {
     utilisateurs: <AdminUsersPage />
 };
 
-const readerPages: Record<string, ReactNode> = {
+const readerPages: Record<string, ReactElement> = {
     "": <ReaderCatalogPage />,
     emprunts: <MyLoansPage />,
     resevations: <MyReservationsPage />,
@@ -57,7 +59,7 @@ const readerPages: Record<string, ReactNode> = {
  * @param pages - pages codees par chemin
  * @returns les routes enfants
  */
-const toChildren = (items: NavItems[], pages: Record<string, ReactElement>): RouteObject[] =>
+const toChildren = (items: NavItem[], pages: Record<string, ReactElement>): RouteObject[] =>
     items.map(({ path, label }) => {
         const element = pages[path] ?? <PagePlaceholder title={label} />; // page or placeholder
         return path ? { path, element } : { index: true, element };
@@ -82,19 +84,35 @@ const router = createBrowserRouter([
         // an establishment route : /e/:slug, /e/:slug/livres, ...
     },
     {
-        path: '/e/:slug',
-        element: <EstablishmentLayout />,
-        children: toChildren(establishmentRoutes, pages)
+        element: <ProtectedRoute allowedRoles={["establishment"]} />,
+        children: [{
+            path: "/e/:slug",
+            element: <EstablishmentLayout2 />,
+            children: toChildren(establishmentRoutes, pages)
+        }],
     },
     {
-        path: '/admin',
-        element: <AdminLayout />,
-        children: toChildren(adminRoutes, adminRoutes)
+        element: <ProtectedRoute allowedRoles={["admin"]} />,
+        children: [{
+            path: "/admin",
+            element: <AdminLayout />,
+            children: toChildren(adminRoutes, adminPages)
+        }]
     },
     {
-        path: "/s", // readers' private space
-        element: <ReaderLayout />,
-        children: toChildren(readerRoutes, readerPages)
+        element: <ProtectedRoute allowedRoles={["reader"]} />,
+        children: [{
+            path: "/s", // readers' private space
+            /**
+             * - /s: catalogue with button "Emprunter" | "Reserver"
+             * - /e/<slug>/books: "Modifier" | "Supprimer" and button "Ajouter un livre"
+             * - /s/loans: red badge for late returns, action "Prolonger"
+             * - /s/reservations: "Annuler"
+             * - /s/history: read-only page
+             */
+            element: <ReaderLayout />,
+            children: toChildren(readerRoutes, readerPages)
+        }]
     },
     {
         path: '*',

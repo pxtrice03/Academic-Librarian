@@ -60,7 +60,7 @@ const AdminEstablismentsPage = () => (
             <DataTable
                 columns={columns}
                 rows={establishments}
-                getKet={(e) => e.slug}
+                getKey={(e) => e.slug}
                 renderActions={(e) => {
                     if(e.status === "en_attente")
                         return (

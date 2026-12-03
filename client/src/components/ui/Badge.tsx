@@ -15,7 +15,7 @@ type BadgeProps = {
 };
 
 const Badge = ({ label, tone }: BadgeProps) => (
-    <span className={cn("rounded-full px-3 py-1 text-xs font-medium", tones[tone])}>{label}</span>
+    <span className={cn(`rounded-full px-3 py-1 text-xs font-medium border`, tones[tone])}>{label}</span>
 );
 
 export default Badge;

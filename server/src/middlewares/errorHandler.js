@@ -11,6 +11,15 @@ import { sendError } from "../views/apiView.js";
  * @returns {void}
  */
 const errorHandler = (err, _req, res, _next) => {
+    if(err.code === 11000) {
+        err.status = 409;
+        err.message = `Already in use: ${Object.keys(err.keyValue ?? {}).join(", ")}`;
+    }
+    // Mongoose schema validation failed: bad input
+    if(err.name === "ValidationError") {
+        err.status = 400;
+        err.message = Object.values(err.errors).map((e) => e.message).join(", ");
+    }
     // ApiError and Express's own errors (e.g. malformed JSON body) carry a status; anything else is a server error
     const status = Number.isInteger(err.status) ? err.status : 500;
     if (status < 500) return sendError(res, status, err.message); // client error: safe to show its message

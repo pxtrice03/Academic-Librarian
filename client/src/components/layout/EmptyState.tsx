@@ -7,7 +7,9 @@ type EmptyStateProps = {
 };
 
 /**
- * Empty state with the confused mascot
+ * Empty state with the confused mascot, 
+ * @param props - message and optional action
+ * @returns a dashed card with the mascot message
  */
 const EmptyState = ({ message, children }: EmptyStateProps) => (
     <div className="mt-8 flex flex-col items-center rounded-card border border-dashed border-line px-6 py-12 text-center">

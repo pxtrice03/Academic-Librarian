@@ -12,8 +12,9 @@ const dbStates = ["disconnected", "connected", "connecting", "disconnecting"];
  */
 export const getHealth = (_req, res) => {
     sendSuccess(res, {
+        success: true,
         status: "ok",
         uptime: Math.round(process.uptime()), // seconds since the server started
-                database: dbStates[mongoose.connection.readyState], // current DB state
+        database: dbStates[mongoose.connection.readyState], // current DB state
     });
 };

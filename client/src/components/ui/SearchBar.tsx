@@ -21,6 +21,7 @@ const SearchBar = ({
                 value={value}
                 onChange={onChange ? (e) => onChange(e.target.value) : undefined}
                 className={input}
+                autoComplete="off"
             />
         </div>
     );

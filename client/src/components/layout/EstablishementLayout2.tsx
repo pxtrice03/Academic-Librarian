@@ -9,6 +9,7 @@ import { useState } from "react";
 import { Button } from "@components/ui/Button";
 
 const EstablishmentLayout2 = () => {
+    const user = useAuthStore((s) => s.user);
     const { slug } = useParams<{ slug: string }>();
     const logout = useAuthStore((s) => s.logout);
     const [open, setOpen] = useState(false);
@@ -27,7 +28,7 @@ const EstablishmentLayout2 = () => {
                 <DashboardSidebar
                     groups={establishmentNav}
                     basePath={`/e/${slug}`}
-                    title={slug?.replaceAll("-", " ") ?? ""} // readable estbalishment name
+                    title={user?.establishment?.name ?? slug?.replaceAll("-", " ") ?? ""} // real name, slug as fallback
                     backLink={{ to: "/e", label: "Tous les etablissements" }}
                     onNavigate={() => setOpen(false)}
                     onLogout={logout}

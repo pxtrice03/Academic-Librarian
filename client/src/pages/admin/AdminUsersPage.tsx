@@ -24,7 +24,7 @@ const columns: Column<AdminUser>[] = [
     { header: "Nom", cell: (u) => <span className="font-medium">{u.name}</span> },
     { header: "Email", cell: (u) => <span className="text-muted">{u.email}</span> },
     { header: "Role", cell: (u) => <Badge label={roles[u.role]} tone="muted"/> },
-    { header: "Establissement", cell: (u) => u.establissement },
+    { header: "Establissement", cell: (u) => u.establishment },
     {
         header: "Statuts",
         cell: (u) => <Badge label={u.status === "actif" ? "Actif" : "Suspendu"} tone={u.status === "actif" ? "primary" : "danger"} />
@@ -37,7 +37,7 @@ const columns: Column<AdminUser>[] = [
  */
 const AdminUsersPage = () => (
     <div>
-        <PageHeader title="Utilisateurs" descrption="Controlez tous les comptes de la plateforme." />
+        <PageHeader title="Utilisateurs" description="Controlez tous les comptes de la plateforme." />
 
         <div className="mt-6 flex- flex-wrap gap-4">
             <SearchBar placeholder="Rechercher un nom ou un email" />
@@ -51,7 +51,7 @@ const AdminUsersPage = () => (
         <div className="mt-8">
             <DataTable
                 columns={columns}
-                rows={rows}
+                rows={users}
                 getKey={(u) => u.id}
                 renderActions={(u) =>
                     u.status === "actif" ? (
