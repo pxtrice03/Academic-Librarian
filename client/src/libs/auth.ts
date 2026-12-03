@@ -7,7 +7,7 @@ import type { AuthUser } from "@/types/auth";
  * @returns the URL of their space
  */
 export const getHomePath = (user: AuthUser): string => {
-    if(user.role === "admin") return "/admin"; // separate admin paltform
+    if(user.role === "admin") return "/admin"; // separate admin platform
     if(user.role === "establishment") return user.establishment ? `/e/${user.establishment.slug}` : "/"; // own establishment space
     return "/s"; // readers' space
 };
