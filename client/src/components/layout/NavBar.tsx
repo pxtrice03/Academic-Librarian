@@ -9,9 +9,9 @@ import MascotLogo from "@components/MascotLogo";
 import { getHomePath } from '@/libs/auth';
 
 const links = [
-    { to: '/#functions', label: 'Fonctionnalites' },
-    { to: '/#launch', label: 'Comment demarrer' },
-    { to: '/e', label: 'Etablissements' }
+    // { to: '/#functions', label: 'Fonctionnalites' },
+    { to: '/e', label: 'Etablissements' },
+    { to: '/docs', label: 'Docs' },
 ];
 
 const NavBar = () => {
