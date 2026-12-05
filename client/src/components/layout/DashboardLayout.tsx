@@ -51,7 +51,7 @@ const DashboardLayout = ({
             </div>
 
             {/* right zone : min-w-0 to avoid large tables to overflow the flex */}
-            <main className="min-w-0 bg-bg flex-1 p-6 rounded-2xl md:border md:border-line md:m-3 md:p-10">
+            <main className="min-w-0 bg-bg flex-1 p-6 rounded-2xlb md:border md:border-line md:m-3 md:p-10">
                 <Outlet />
             </main>
         </div>
