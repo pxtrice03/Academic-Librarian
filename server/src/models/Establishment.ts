@@ -29,12 +29,14 @@ const establishmentSchema = new Schema({
         enum: ["en", "fr"],
         default: "fr"
     },
-    currency: 
-    isActive: { type: Boolean, default: true },
-}, { timestamps: true });
+    currency: {
+        type: String,
+        default: "XAF"
+    },
+    active: { type: Boolean, default: true },
+},
+    { timestamps: true }
+);
 
-const EstablishmentDoc = model("Establishment", establishmentSchema);
-
-type Establishment = InferSchemaType<typeof establishmentSchema>;
-
-export default Establishment;
+export type EstablishementDoc = InferSchemaType<typeof establishmentSchema>;
+export const Establishement = model("Establishment", establishmentSchema);
