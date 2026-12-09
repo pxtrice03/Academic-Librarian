@@ -1,8 +1,18 @@
-import { Schema, model, InferSchemaType, HydratedDocument } from "mongoose";
+import {
+    Schema,
+    model,
+    InferSchemaType,
+    HydratedDocument,
+    Model
+} from "mongoose";
 import bcrypt from "bcryptjs";
 
 export const ROLES = ["super_admin", "admin", "librarian", "member"] as const;
 export type Role = (typeof ROLES)[number];
+
+type UserMethods = {
+    verifyPassword(plain: string): Promise<boolean>;
+};
 
 const sessionSchema = new Schema({
     tokenHash: {
@@ -92,11 +102,8 @@ userSchema.methods.verifyPassword = function (plain: string) {
     return bcrypt.compare(plain, this.passwordHash);
 };
 
-export type UserDoc = HydratedDocument<InferSchemaType<typeof userSchema>> & {
-    verifyPassword(plain: string): Promise<boolean>;
-};
+export type UserDoc = HydratedDocument<InferSchemaType<typeof userSchema>, UserMethods>;
 
-export const User = model("User", userSchema) as ReturnType<typeof model<InferSchemaType<typeof userSchema>>> & {
-  hashPassword(plain: string): Promise<string>;
-};
-
+export const User = model("User", userSchema) as Model<InferSchemaType<typeof userSchema>, {}, UserMethods> & {
+    hashPassword(plain: string): Promise<string>;
+}
