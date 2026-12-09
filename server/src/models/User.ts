@@ -41,7 +41,7 @@ const userSchema = new Schema({
         trim: true
     },
     phone: { type: String, trim: true },
-    memberNo: { type: String, trim: true },
+    memberNo: { type: String, trim: true }, // is the membership No of a person in a library
     passwordHash: {
         type: String,
         required: true,
@@ -99,3 +99,4 @@ export type UserDoc = HydratedDocument<InferSchemaType<typeof userSchema>> & {
 export const User = model("User", userSchema) as ReturnType<typeof model<InferSchemaType<typeof userSchema>>> & {
   hashPassword(plain: string): Promise<string>;
 };
+
